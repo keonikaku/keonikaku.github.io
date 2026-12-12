@@ -4,3 +4,4 @@
 # ledger contain candid internal assessments and must stay local.
 docs/
 .DS_Store
+node_modules/

@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:html": "html-validate \"**/*.html\"",
+    "check:links": "node checks/links.mjs",
+    "check:width": "node checks/width.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "11.28.0",
+    "playwright": "1.66.0"
+  }
+}
