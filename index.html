@@ -99,13 +99,13 @@
 
   .flip-card{perspective:1600px;}
   .flip-inner{
-    position:relative;width:100%;height:100%;min-height:420px;
+    position:relative;width:100%;display:grid;
     transition:transform .6s cubic-bezier(.3,.1,.3,1);transform-style:preserve-3d;
   }
   .flip-card.flipped .flip-inner,
-  .flip-card:hover .flip-inner{transform:rotateY(180deg);}
+  .flip-card:focus-within .flip-inner{transform:rotateY(180deg);}
   .flip-back,.flip-front{
-    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    grid-area:1/1;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   }
   .flip-back{
     border-radius:16px;overflow:hidden;border:3px solid var(--ink);background:#0e2252;
@@ -120,8 +120,8 @@
   .flip-back .flip-toggle{bottom:16px;left:50%;transform:translateX(-50%);}
   .flip-front .flip-toggle{top:14px;right:16px;color:var(--ink);background:#fff;border-color:var(--ink);}
   .flip-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  @media (max-width:700px){
-    .flip-inner{min-height:0;}
+  @media (prefers-reduced-motion: reduce){
+    .flip-inner{transition:none;}
   }
 </style>
 </head>
@@ -149,8 +149,8 @@
     <div class="cards">
       <div class="flip-card">
         <div class="flip-inner">
-          <div class="flip-back" aria-hidden="true">
-            <svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <div class="flip-back">
+            <svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
               <defs>
                 <pattern id="diag-rm" width="14" height="14" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
                   <rect width="14" height="14" fill="#0e2252"/>
@@ -168,11 +168,11 @@
                 <text x="100" y="87" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#dbe9ff">RM</text>
               </g>
             </svg>
-            <button type="button" class="flip-toggle" aria-pressed="false">Tap to view</button>
+            <button type="button" class="flip-toggle">View card</button>
           </div>
           <section class="card rm flip-front">
             <span class="corner top" aria-hidden="true">RM</span>
-            <button type="button" class="flip-toggle" aria-pressed="false">Flip back</button>
+            <button type="button" class="flip-toggle">Flip back</button>
             <h2>Release Management</h2>
             <p>An ongoing release pipeline for a live static site, built with an AI agent team. My release workflow, end to end: sprint cycles, PR checks in GitHub Actions, versioned releases, smoke and live-bytes checks, and rollback.</p>
             <a class="btn" href="https://keonikaku.github.io/release-pipeline/">See the release pipeline</a>
@@ -185,8 +185,8 @@
 
       <div class="flip-card">
         <div class="flip-inner">
-          <div class="flip-back" aria-hidden="true">
-            <svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <div class="flip-back">
+            <svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
               <defs>
                 <pattern id="diag-qa" width="14" height="14" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
                   <rect width="14" height="14" fill="#0e2252"/>
@@ -204,11 +204,11 @@
                 <text x="100" y="87" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="20" fill="#dbe9ff">QA</text>
               </g>
             </svg>
-            <button type="button" class="flip-toggle" aria-pressed="false">Tap to view</button>
+            <button type="button" class="flip-toggle">View card</button>
           </div>
           <section class="card qa flip-front">
             <span class="corner top" aria-hidden="true">QA</span>
-            <button type="button" class="flip-toggle" aria-pressed="false">Flip back</button>
+            <button type="button" class="flip-toggle">Flip back</button>
             <h2>Quality Assurance</h2>
             <p>After some years away from hands-on QA, my passion for testing brought me back. I used AI to sharpen my skills: automating tests against a live site, building an API suite with an AI team, and creating a SQL data validation suite while preparing for a cloud data migration role.</p>
             <a class="btn" href="https://keonikaku.github.io/qa/">See the QA work</a>
@@ -232,7 +232,6 @@
       var toggles = card.querySelectorAll('.flip-toggle');
       function setFlipped(flipped) {
         card.classList.toggle('flipped', flipped);
-        toggles.forEach(function (btn) { btn.setAttribute('aria-pressed', flipped ? 'true' : 'false'); });
       }
       toggles.forEach(function (btn) {
         btn.addEventListener('click', function (e) {
@@ -240,6 +239,10 @@
           setFlipped(!card.classList.contains('flipped'));
         });
       });
+      // Mouse hover flips the card through the same state the buttons use,
+      // so clicking "Flip back" while still hovering actually sticks.
+      card.addEventListener('mouseenter', function () { setFlipped(true); });
+      card.addEventListener('mouseleave', function () { setFlipped(false); });
     });
   </script>
 
