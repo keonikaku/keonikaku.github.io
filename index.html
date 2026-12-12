@@ -69,16 +69,40 @@
     .between{display:none;}
     .card{min-height:0;padding:60px 22px;}
   }
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:16px 24px;background:rgba(10,14,20,.88);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .site-header .brand{
+    font-family:var(--sans);font-weight:700;font-size:18px;color:#4fd1ff;
+    text-decoration:underline;text-decoration-thickness:1px;
+  }
+  .site-header .brand:hover{text-decoration-thickness:2px;}
+  .site-nav{display:flex;gap:20px;flex-wrap:wrap;margin:0;}
+  .site-nav a{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;}
+  .site-nav a:hover{color:var(--txt);}
+  .site-header a:focus-visible,.site-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 </style>
 </head>
 <body>
 
+  <header class="site-header">
+    <a class="brand" href="https://keonikaku.github.io/">Keoni Kakugawa</a>
+    <nav class="site-nav">
+      <a href="https://www.linkedin.com/in/keonikaku">LinkedIn</a>
+      <a href="mailto:keonikaku@gmail.com">Contact</a>
+      <a href="https://keonikaku.github.io/qa/">QA</a>
+      <a href="https://keonikaku.github.io/release-pipeline/">RM</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Welcome to Keoni's website</h1>
+    <h1>Welcome to Keoni's interactive portfolio</h1>
     <p class="opening">20+ years in software development, leading QA and release management teams. I built this site to show how I work: test automation on the QA side, and a simulated release pipeline on the Release Management side, run in sprints with every change checked and every deploy approved by me. See how I used AI to help build it and run it like a live site.</p>
     <p class="contact">
       <a href="https://github.com/keonikaku">GitHub</a>
-      <a href="mailto:keonikaku@gmail.com">Email</a>
     </p>
 
     <hr class="divider" />
