@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,6 +130,16 @@
   .site-nav a{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;}
   .site-nav a:hover{color:var(--txt);}
   .site-header a:focus-visible,.site-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .site-footer{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:20px 24px;border-top:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:12.5px;color:var(--muted);
+  }
+  .footer-nav{display:flex;gap:18px;flex-wrap:wrap;margin:0;}
+  .footer-nav a{color:var(--muted);text-decoration:none;}
+  .footer-nav a:hover{color:var(--txt);}
+  .site-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 </style>
 </head>
 <body>
@@ -254,6 +266,14 @@
     </section>
 
   </main>
+
+  <footer class="site-footer">
+    <span class="build-info">Build {{ site.github.build_revision | slice: 0, 7 }} &middot; {{ site.time | date: "%Y-%m-%d" }}</span>
+    <nav class="footer-nav">
+      <a href="https://keonikaku.github.io/release-pipeline/flowchart.html">Flowchart</a>
+      <a href="https://keonikaku.github.io/release-pipeline/deployment-rules.html">Deployment rules</a>
+    </nav>
+  </footer>
 
 </body>
 </html>
