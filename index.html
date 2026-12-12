@@ -244,16 +244,19 @@
       // touch tap (which also fires a synthetic pointer-enter) can't flip
       // it to the opposite of what the button says. Each also moves focus
       // to the button on the face it just revealed, so activating one
-      // never leaves focus stranded on the now-hidden face.
+      // never leaves focus stranded on the now-hidden face. preventScroll
+      // is skipped only for a real keyboard activation (e.detail is 0),
+      // since scrolling a mouse click or touch tap's target into view
+      // jumps the page out from under the pointer on short viewports.
       back.querySelector('.flip-toggle').addEventListener('click', function (e) {
         e.stopPropagation();
         setFlipped(true);
-        front.querySelector('.flip-toggle').focus();
+        front.querySelector('.flip-toggle').focus({ preventScroll: e.detail !== 0 });
       });
       front.querySelector('.flip-toggle').addEventListener('click', function (e) {
         e.stopPropagation();
         setFlipped(false);
-        back.querySelector('.flip-toggle').focus();
+        back.querySelector('.flip-toggle').focus({ preventScroll: e.detail !== 0 });
       });
       // Keyboard focus shows whichever face it lands on, so a control is
       // never left focused on the hidden side.
