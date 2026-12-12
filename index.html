@@ -19,6 +19,7 @@
     --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box;}
+  html{scroll-padding-top:110px;}
   body{
     margin:0;
     background:
@@ -105,7 +106,13 @@
   .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
   .flip-back,.flip-front{
     grid-area:1/1;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    pointer-events:none;
   }
+  /* preserve-3d sorts coplanar faces by depth, not DOM order, so a hidden
+     face's own backface-visibility doesn't reliably keep it out of hit-
+     testing; only the face actually shown is made clickable. */
+  .flip-card:not(.flipped) .flip-back{pointer-events:auto;}
+  .flip-card.flipped .flip-front{pointer-events:auto;}
   .flip-back{
     border-radius:16px;overflow:hidden;border:3px solid var(--ink);background:#0e2252;
   }
@@ -235,14 +242,18 @@
       }
       // Each button sets the state it shows, rather than toggling, so a
       // touch tap (which also fires a synthetic pointer-enter) can't flip
-      // it to the opposite of what the button says.
+      // it to the opposite of what the button says. Each also moves focus
+      // to the button on the face it just revealed, so activating one
+      // never leaves focus stranded on the now-hidden face.
       back.querySelector('.flip-toggle').addEventListener('click', function (e) {
         e.stopPropagation();
         setFlipped(true);
+        front.querySelector('.flip-toggle').focus();
       });
       front.querySelector('.flip-toggle').addEventListener('click', function (e) {
         e.stopPropagation();
         setFlipped(false);
+        back.querySelector('.flip-toggle').focus();
       });
       // Keyboard focus shows whichever face it lands on, so a control is
       // never left focused on the hidden side.
@@ -255,7 +266,10 @@
         if (e.pointerType === 'mouse') setFlipped(true);
       });
       card.addEventListener('pointerleave', function (e) {
-        if (e.pointerType === 'mouse' && !card.contains(document.activeElement)) setFlipped(false);
+        // :focus-visible, not just focus: a mouse click also focuses the
+        // button it hits, and that leftover focus must not hold the card
+        // open forever on every later hover/leave cycle.
+        if (e.pointerType === 'mouse' && !card.querySelector(':focus-visible')) setFlipped(false);
       });
     });
   </script>
