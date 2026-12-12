@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QA Projects | Keoni Kakugawa</title>
+<meta name="description" content="QA projects and core skills from Keoni Kakugawa: API testing, test automation, and SQL data validation." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0e14; --bg-soft:#0d1219; --panel:#111826; --panel2:#161f2e; --line:#232e40; --line-soft:#1a2434;
+    --txt:#eef2f7; --muted:#8b9bb0; --muted-dim:#5c6c81;
+    --accent:#4fd1ff; --accent-2:#7c9cff; --accent-3:#34d399;
+    --grad: linear-gradient(120deg,#4fd1ff 0%,#7c9cff 55%,#34d399 100%);
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --radius:16px;
+    --shadow: 0 20px 50px -20px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 12% -10%, rgba(79,209,255,.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(124,156,255,.08), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{color:#fff;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  ::selection{background:rgba(79,209,255,.25);color:#fff;}
+
+  /* ---------- Section headings ---------- */
+  section.block{padding:64px 0;}
+  section.block + section.block{border-top:1px solid var(--line-soft);}
+  .kicker{
+    font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--accent);font-weight:600;margin:0 0 8px;
+  }
+  .block h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;color:var(--txt);}
+
+  /* ---------- Project cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:20px;}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px 28px 26px;
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{border-color:rgba(79,209,255,.45);transform:translateY(-3px);box-shadow:var(--shadow);}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+  .card h3{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+    padding:4px 10px;border-radius:100px;white-space:nowrap;
+  }
+  .badge.live{background:rgba(52,211,153,.12);color:var(--accent-3);border:1px solid rgba(52,211,153,.3);}
+  .badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-3);}
+  .badge.walkthrough{background:rgba(124,156,255,.12);color:var(--accent-2);border:1px solid rgba(124,156,255,.3);}
+  .card p.desc{font-size:15px;color:var(--muted);margin:0 0 18px;max-width:640px;}
+
+  .coverage{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .coverage span{
+    font-size:12px;font-weight:600;color:var(--accent-2);
+    background:rgba(124,156,255,.08);border:1px solid rgba(124,156,255,.28);
+    padding:4px 11px;border-radius:8px;
+  }
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+  .chip{
+    font-size:12px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);
+    border-radius:7px;padding:4px 10px;font-family:var(--mono);
+  }
+
+  .cta{display:flex;gap:10px;flex-wrap:wrap;}
+  .cta a{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13.5px;font-weight:600;color:var(--txt);
+    border:1px solid var(--line);padding:8px 14px;border-radius:9px;
+    transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .cta a.primary{background:rgba(79,209,255,.1);border-color:rgba(79,209,255,.35);color:var(--accent);}
+  .cta a:hover{border-color:var(--accent);background:var(--panel2);color:#fff;}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media (min-width:640px){ .skills-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (min-width:900px){ .skills-grid{grid-template-columns:repeat(3,1fr);} }
+  .skill-group{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 18px;
+  }
+  .skill-group h4{
+    margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--muted-dim);font-weight:700;
+  }
+  .skill-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .skill-group li{
+    font-size:14.5px;color:var(--txt);display:flex;align-items:center;gap:10px;
+  }
+  .skill-group li::before{
+    content:"";width:6px;height:6px;border-radius:2px;background:var(--grad);flex-shrink:0;
+  }
+
+  @media (max-width:640px){
+    section.block{padding:48px 0;}
+    .card{padding:22px 20px;}
+  }
+</style>
+</head>
+<body>
+
+  <main class="wrap">
+
+    <section class="block" id="work">
+      <div class="kicker">Selected Work</div>
+      <h2>Projects that show the work, not just the résumé</h2>
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>API Testing Suite: every case, every response, every status code</h3>
+            <span class="badge live">Live results</span>
+          </div>
+          <p class="desc">36 API test cases against a REST service, with 13 published as a walkthrough covering seven status codes. Each case shows the request it sends, the status it expected, the status the service actually returned, the response body, and whether it passed.</p>
+          <p class="desc">I built this using an AI workflow in Claude Code, with a human in the loop at every step. I defined the coverage, structured the test cases, set priority, decided the implementation, and set the boundaries of what gets tested and what does not. Nothing published until I reviewed it and sent back what was wrong.</p>
+          <p class="desc">The goal was to keep the testing craft current and to work out how to put AI to real use inside it. Release management keeps me in the lead functions every day: reviewing tickets, chairing go/no-go, and deciding which defects get deferred and which block a release.</p>
+          <p style="margin:0 0 18px;">
+            <a href="https://github.com/keonikaku/release-gate-api/actions/workflows/post-merge.yml"><img src="https://github.com/keonikaku/release-gate-api/actions/workflows/post-merge.yml/badge.svg?branch=main" alt="Post-merge verification status for the release gate API" style="height:20px;vertical-align:middle;" /></a>
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">pytest</span><span class="chip">API testing</span><span class="chip">contract testing</span><span class="chip">GitHub Actions</span><span class="chip">SQLite</span>
+          </div>
+          <div class="cta">
+            <a class="primary" href="https://keonikaku.github.io/release-gate-api/">▶ Results</a>
+            <a href="https://keonikaku.github.io/release-gate-api/cases.html">36 test cases</a>
+            <a href="https://keonikaku.github.io/release-gate-api/defects.html">Defect report</a>
+            <a href="https://keonikaku.github.io/release-gate-api/traceability.html">Requirements coverage</a>
+            <a href="https://github.com/keonikaku/release-gate-api">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>ShopSmart QA Automation Suite</h3>
+            <span class="badge walkthrough">Recorded test runs</span>
+          </div>
+          <p class="desc">A pytest suite covering desktop web, mobile web and native iOS. Playwright drives the web flows against a public practice site (automationexercise.com), and Appium drives the Sauce Labs demo app natively on an iPhone Simulator. 11 tests built on page objects and fixtures, with video recording on every run. Two unedited recordings are published, along with the 54 manual test cases the automation was written from.</p>
+          <p class="desc">I built this one myself. I set up VS Code, Playwright, Appium and Xcode on my own machine, found every element identifier by hand, and worked through the login failures and timeouts as they came, with AI helping me write and correct the code. The 54 test cases were written one at a time in TestRail before any automation existed, and I pushed the work up myself.</p>
+          <p class="desc">I wanted my automation skills current again, and to prove I could still do the work end to end rather than only manage people who do it. This is the hands-on counterpart to the API project.</p>
+          <p style="margin:0 0 18px;">
+            <a href="https://github.com/keonikaku/automation/actions/workflows/ci.yml"><img src="https://github.com/keonikaku/automation/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI workflow status for the ShopSmart automation repository" style="height:20px;vertical-align:middle;" /></a>
+          </p>
+          <div class="coverage">
+            <span>🖥 Web</span><span>📱 Mobile Web</span><span>📲 Native iOS</span>
+          </div>
+          <div class="chips">
+            <span class="chip">Playwright</span><span class="chip">Python</span><span class="chip">pytest</span><span class="chip">Appium</span><span class="chip">iPhone Simulator</span><span class="chip">GitHub Actions</span>
+          </div>
+          <div class="cta">
+            <a class="primary" href="https://keonikaku.github.io/automation/">▶ Watch recorded runs</a>
+            <a href="https://keonikaku.github.io/automation/test-cases.html">54 test cases</a>
+            <a href="https://github.com/keonikaku/automation">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>SQL Data Validation: Core Banking Migration Suite</h3>
+            <span class="badge live">Live demo</span>
+          </div>
+          <p class="desc">An interactive validation suite for a core banking migration scenario: a legacy on-prem platform moving to a modernized one, with defects seeded on purpose. Seven checks across five categories: reconciliation, referential integrity, transformation, PII and security, and performance. The SQL runs in the browser against a real database, so you can read each check, run it, and write your own in the query playground.</p>
+          <p class="desc">I had two sample databases generated to simulate a migration, then worked out what needed validating and wrote the cases: reconciliation, orphaned records, transformation, PII exposure, index use. Claude helped me construct and fix the queries case by case.</p>
+          <p class="desc">I built this to refresh my data skills. A lot of organisations are moving off on-premises databases onto modernized platforms right now, and testing one means proving the data arrived complete and correct, that nothing was orphaned in the move, and that nothing sensitive was exposed on the way.</p>
+          <div class="chips">
+            <span class="chip">SQL</span><span class="chip">SQLite</span><span class="chip">ETL validation</span><span class="chip">data quality</span><span class="chip">PII / security</span>
+          </div>
+          <div class="cta">
+            <a class="primary" href="https://keonikaku.github.io/sql-data-validation/">▶ Live demo</a>
+            <a href="https://github.com/keonikaku/sql-data-validation/blob/main/strategy/migration_test_strategy.md">Test strategy</a>
+            <a href="https://github.com/keonikaku/sql-data-validation">View on GitHub</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="kicker">Capabilities</div>
+      <h2>Core skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Quality &amp; Validation</h4>
+          <ul>
+            <li>Test strategy &amp; planning</li>
+            <li>Source-to-target data validation</li>
+            <li>ETL / field-mapping validation</li>
+            <li>PII / security validation</li>
+            <li>Performance validation</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Automation &amp; Tooling</h4>
+          <ul>
+            <li>Test automation (Playwright, Appium)</li>
+            <li>CI/CD pipelines (GitHub Actions)</li>
+            <li>SQL &amp; data quality tooling</li>
+            <li>Visual test reporting</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Delivery &amp; Leadership</h4>
+          <ul>
+            <li>Release management</li>
+            <li>KPIs &amp; quality reporting</li>
+            <li>Dashboarding &amp; reporting (Tableau)</li>
+            <li>Agile / Scrum leadership</li>
+            <li>Cross-functional stakeholder alignment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
