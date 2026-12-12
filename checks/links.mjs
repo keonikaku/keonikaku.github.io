@@ -11,8 +11,8 @@ const PROJECT_SITES = ["release-gate-api", "release-pipeline", "automation", "sq
 
 const strip = (html) => html.replace(/<!--[\s\S]*?-->|(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/gi, "$1");
 const attr = (html, names) =>
-  [...html.matchAll(new RegExp(`\\s(?:${names})\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "gi"))]
-    .map((m) => (m[1] ?? m[2]).replaceAll("&amp;", "&"));
+  [...html.matchAll(new RegExp(`\\s(?:${names})\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>\`]+))`, "gi"))]
+    .map((m) => (m[1] ?? m[2] ?? m[3]).replaceAll("&amp;", "&"));
 
 function localFile(pathname) {
   let file = join(root, decodeURIComponent(pathname));
