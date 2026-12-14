@@ -47,9 +47,10 @@
   /* ST-042: each card is 75% of its old full-column width (the 70px is the
      6px divider plus two 32px gaps); its height follows via the card back's
      2:2.8 aspect, so the pinned button sits ~25% higher on the page. Gated to
-     950px+: narrower, the face text wraps until min-height makes the card
-     taller than before, so 701-949px keeps the full-width columns. */
-  @media (min-width:950px){
+     1040px+: narrower, the face text (the QA card's is the longest) wraps
+     past the back's aspect, the card grows taller and the back letterboxes,
+     so 701-1039px keeps the full-width columns. */
+  @media (min-width:1040px){
     .cards{grid-template-columns:calc((100% - 70px) * .375) 6px calc((100% - 70px) * .375);justify-content:center;}
   }
   .between{
