@@ -43,7 +43,10 @@
     background:linear-gradient(90deg,var(--line-grad-stops));
     clip-path:polygon(0 50%,3% 0,97% 0,100% 50%,97% 100%,3% 100%);
   }
-  .cards{display:grid;grid-template-columns:1fr 6px 1fr;gap:32px;}
+  /* ST-042: each card is 75% of its old full-column width (the 70px is the
+     6px divider plus two 32px gaps); its height follows via the card back's
+     2:2.8 aspect, so the pinned button sits ~25% higher on the page. */
+  .cards{display:grid;grid-template-columns:calc((100% - 70px) * .375) 6px calc((100% - 70px) * .375);gap:32px;justify-content:center;}
   .between{
     background:linear-gradient(180deg,var(--line-grad-stops));
     clip-path:polygon(50% 0,100% 3%,100% 97%,50% 100%,0 97%,0 3%);
