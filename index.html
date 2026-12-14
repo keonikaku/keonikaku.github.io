@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,6 +19,7 @@
     --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box;}
+  html{scroll-padding-top:110px;}
   body{
     margin:0;
     background:
@@ -84,6 +87,48 @@
   .site-nav a{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;}
   .site-nav a:hover{color:var(--txt);}
   .site-header a:focus-visible,.site-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .site-footer{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:20px 24px;border-top:1px solid rgba(255,255,255,.08);
+    font-family:var(--mono);font-size:12.5px;color:var(--muted);
+  }
+  .footer-nav{display:flex;gap:18px;flex-wrap:wrap;margin:0;}
+  .footer-nav a{color:var(--muted);text-decoration:none;}
+  .footer-nav a:hover{color:var(--txt);}
+  .site-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .flip-card{perspective:1600px;}
+  .flip-inner{
+    position:relative;width:100%;display:grid;
+    transition:transform .6s cubic-bezier(.3,.1,.3,1);transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-back,.flip-front{
+    grid-area:1/1;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    pointer-events:none;
+  }
+  /* preserve-3d sorts coplanar faces by depth, not DOM order, so a hidden
+     face's own backface-visibility doesn't reliably keep it out of hit-
+     testing; only the face actually shown is made clickable. */
+  .flip-card:not(.flipped) .flip-back{pointer-events:auto;}
+  .flip-card.flipped .flip-front{pointer-events:auto;}
+  .flip-back{
+    border-radius:16px;overflow:hidden;border:3px solid var(--ink);background:#0e2252;
+  }
+  .flip-back svg{display:block;width:100%;height:100%;}
+  .flip-front{transform:rotateY(180deg);}
+  .flip-toggle{
+    position:absolute;z-index:2;font-family:var(--sans);font-weight:600;font-size:12.5px;
+    color:#dbe9ff;background:rgba(11,31,69,.55);border:1px solid rgba(219,233,255,.5);
+    border-radius:999px;padding:6px 14px;cursor:pointer;
+  }
+  .flip-back .flip-toggle{bottom:16px;left:50%;transform:translateX(-50%);}
+  .flip-front .flip-toggle{top:14px;right:16px;color:var(--ink);background:#fff;border-color:var(--ink);}
+  .flip-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    .flip-inner{transition:none;}
+  }
 </style>
 </head>
 <body>
@@ -108,25 +153,129 @@
     <hr class="divider" />
 
     <div class="cards">
-      <section class="card rm">
-        <span class="corner top" aria-hidden="true">RM</span>
-        <h2>Release Management</h2>
-        <p>An ongoing release pipeline for a live static site, built with an AI agent team. My release workflow, end to end: sprint cycles, PR checks in GitHub Actions, versioned releases, smoke and live-bytes checks, and rollback.</p>
-        <a class="btn" href="https://keonikaku.github.io/release-pipeline/">See the release pipeline</a>
-        <span class="corner bottom" aria-hidden="true">RM</span>
-      </section>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-back">
+            <svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+              <defs>
+                <pattern id="diag-rm" width="14" height="14" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                  <rect width="14" height="14" fill="#0e2252"/>
+                  <line x1="0" y1="0" x2="0" y2="14" stroke="#1d4ed8" stroke-width="4"/>
+                </pattern>
+              </defs>
+              <rect x="2" y="2" width="196" height="276" rx="14" fill="url(#diag-rm)" stroke="#dbe9ff" stroke-width="3"/>
+              <rect x="12" y="12" width="176" height="256" rx="10" fill="none" stroke="#dbe9ff" stroke-width="1.5" opacity=".8"/>
+              <g>
+                <path d="M100 48 L130 80 L100 112 L70 80 Z" fill="#0b1f45" stroke="#dbe9ff" stroke-width="2"/>
+                <text x="100" y="87" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#dbe9ff">RM</text>
+              </g>
+              <g transform="translate(200,280) rotate(180)" opacity=".55">
+                <path d="M100 48 L130 80 L100 112 L70 80 Z" fill="#0b1f45" stroke="#dbe9ff" stroke-width="2"/>
+                <text x="100" y="87" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#dbe9ff">RM</text>
+              </g>
+            </svg>
+            <button type="button" class="flip-toggle">View card</button>
+          </div>
+          <section class="card rm flip-front">
+            <span class="corner top" aria-hidden="true">RM</span>
+            <button type="button" class="flip-toggle">Flip back</button>
+            <h2>Release Management</h2>
+            <p>An ongoing release pipeline for a live static site, built with an AI agent team. My release workflow, end to end: sprint cycles, PR checks in GitHub Actions, versioned releases, smoke and live-bytes checks, and rollback.</p>
+            <a class="btn" href="https://keonikaku.github.io/release-pipeline/">See the release pipeline</a>
+            <span class="corner bottom" aria-hidden="true">RM</span>
+          </section>
+        </div>
+      </div>
 
       <div class="between" aria-hidden="true"></div>
 
-      <section class="card qa">
-        <span class="corner top" aria-hidden="true">QA</span>
-        <h2>Quality Assurance</h2>
-        <p>After some years away from hands-on QA, my passion for testing brought me back. I used AI to sharpen my skills: automating tests against a live site, building an API suite with an AI team, and creating a SQL data validation suite while preparing for a cloud data migration role.</p>
-        <a class="btn" href="https://keonikaku.github.io/qa/">See the QA work</a>
-        <span class="corner bottom" aria-hidden="true">QA</span>
-      </section>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-back">
+            <svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+              <defs>
+                <pattern id="diag-qa" width="14" height="14" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                  <rect width="14" height="14" fill="#0e2252"/>
+                  <line x1="0" y1="0" x2="0" y2="14" stroke="#1d4ed8" stroke-width="4"/>
+                </pattern>
+              </defs>
+              <rect x="2" y="2" width="196" height="276" rx="14" fill="url(#diag-qa)" stroke="#dbe9ff" stroke-width="3"/>
+              <rect x="12" y="12" width="176" height="256" rx="10" fill="none" stroke="#dbe9ff" stroke-width="1.5" opacity=".8"/>
+              <g>
+                <path d="M100 48 L130 80 L100 112 L70 80 Z" fill="#0b1f45" stroke="#dbe9ff" stroke-width="2"/>
+                <text x="100" y="87" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="20" fill="#dbe9ff">QA</text>
+              </g>
+              <g transform="translate(200,280) rotate(180)" opacity=".55">
+                <path d="M100 48 L130 80 L100 112 L70 80 Z" fill="#0b1f45" stroke="#dbe9ff" stroke-width="2"/>
+                <text x="100" y="87" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="20" fill="#dbe9ff">QA</text>
+              </g>
+            </svg>
+            <button type="button" class="flip-toggle">View card</button>
+          </div>
+          <section class="card qa flip-front">
+            <span class="corner top" aria-hidden="true">QA</span>
+            <button type="button" class="flip-toggle">Flip back</button>
+            <h2>Quality Assurance</h2>
+            <p>After some years away from hands-on QA, my passion for testing brought me back. I used AI to sharpen my skills: automating tests against a live site, building an API suite with an AI team, and creating a SQL data validation suite while preparing for a cloud data migration role.</p>
+            <a class="btn" href="https://keonikaku.github.io/qa/">See the QA work</a>
+            <span class="corner bottom" aria-hidden="true">QA</span>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <span class="build-info">Build {{ site.github.build_revision | slice: 0, 7 }} &middot; {{ site.time | date: "%Y-%m-%d" }}</span>
+    <nav class="footer-nav">
+      <a href="https://keonikaku.github.io/release-pipeline/flowchart.html">Flowchart</a>
+      <a href="https://keonikaku.github.io/release-pipeline/deployment-rules.html">Deployment rules</a>
+    </nav>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.flip-card').forEach(function (card) {
+      var front = card.querySelector('.flip-front');
+      var back = card.querySelector('.flip-back');
+      function setFlipped(flipped) {
+        card.classList.toggle('flipped', flipped);
+      }
+      // Each button sets the state it shows, rather than toggling, so a
+      // touch tap (which also fires a synthetic pointer-enter) can't flip
+      // it to the opposite of what the button says. Each also moves focus
+      // to the button on the face it just revealed, so activating one
+      // never leaves focus stranded on the now-hidden face. preventScroll
+      // is skipped only for a real keyboard activation (e.detail is 0),
+      // since scrolling a mouse click or touch tap's target into view
+      // jumps the page out from under the pointer on short viewports.
+      back.querySelector('.flip-toggle').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setFlipped(true);
+        front.querySelector('.flip-toggle').focus({ preventScroll: e.detail !== 0 });
+      });
+      front.querySelector('.flip-toggle').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setFlipped(false);
+        back.querySelector('.flip-toggle').focus({ preventScroll: e.detail !== 0 });
+      });
+      // Keyboard focus shows whichever face it lands on, so a control is
+      // never left focused on the hidden side.
+      card.addEventListener('focusin', function (e) {
+        setFlipped(front.contains(e.target));
+      });
+      // Real mice only: touch and keyboard already have their own triggers
+      // above, and emulated hover events on touch would fight them.
+      card.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') setFlipped(true);
+      });
+      card.addEventListener('pointerleave', function (e) {
+        // :focus-visible, not just focus: a mouse click also focuses the
+        // button it hits, and that leftover focus must not hold the card
+        // open forever on every later hover/leave cycle.
+        if (e.pointerType === 'mouse' && !card.querySelector(':focus-visible')) setFlipped(false);
+      });
+    });
+  </script>
 
 </body>
 </html>

@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check:html": "html-validate \"**/*.html\"",
+    "check:html": "node checks/html.mjs",
     "check:links": "node checks/links.mjs",
     "check:width": "node checks/width.mjs"
   },
