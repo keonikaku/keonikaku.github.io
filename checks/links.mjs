@@ -7,7 +7,7 @@ import { pages, root } from "./pages.mjs";
 
 const SITE = "https://keonikaku.github.io";
 // Served by other repos. Add a new project site here when a page links to it.
-const PROJECT_SITES = ["release-gate-api", "release-pipeline", "automation", "sql-data-validation"];
+const PROJECT_SITES = ["release-gate-api", "rm", "automation", "sql-data-validation"];
 
 const strip = (html) => html.replace(/<!--[\s\S]*?-->|(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/gi, "$1");
 const attr = (html, names) =>
