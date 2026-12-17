@@ -9,7 +9,7 @@
 <meta name="description" content="QA projects and core skills from Keoni Kakugawa: API testing, test automation, and SQL data validation." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#0a0e14; --bg-soft:#0d1219; --panel:#111826; --panel2:#161f2e; --line:#232e40; --line-soft:#1a2434;
@@ -134,10 +134,11 @@
   .site-footer{
     display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
     padding:20px 24px;border-top:1px solid var(--line-soft);
-    font-family:var(--mono);font-size:12.5px;color:var(--muted);
+    font-family:var(--mono);font-size:15px;font-weight:300;color:var(--muted);
   }
-  .footer-nav{display:flex;gap:18px;flex-wrap:wrap;margin:0;}
-  .footer-nav a{color:var(--muted);text-decoration:none;}
+  /* Footer text and links, as on the RM site: 15px, weight 300, links in the page-name blue. */
+  .footer-nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end;margin:0;}
+  .footer-nav a{color:var(--accent);text-decoration:none;}
   .footer-nav a:hover{color:var(--txt);}
   .site-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 </style>
