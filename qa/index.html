@@ -141,6 +141,11 @@
   .footer-nav a{color:var(--accent);text-decoration:none;}
   .footer-nav a:hover{color:var(--txt);}
   .site-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  /* The Contact pop-up (ST-103), as on the RM site. */
+  .contact-dialog{background:#0d1219;color:var(--txt);border:1px solid #1a2434;border-radius:8px;margin:auto;max-width:calc(100% - 2rem);padding:20px 24px;}
+  .contact-dialog::backdrop{background:rgba(0,0,0,.6);}
+  .contact-title{font-weight:700;margin-top:0;}
+  .contact-dialog button{cursor:pointer;font:inherit;min-height:24px;padding:4px 12px;}
 </style>
 </head>
 <body>
@@ -149,7 +154,7 @@
     <a class="brand" href="https://keonikaku.github.io/">Keoni Kakugawa</a>
     <nav class="site-nav">
       <a href="https://www.linkedin.com/in/keonikaku">LinkedIn</a>
-      <a href="mailto:keonikaku@gmail.com">Contact</a>
+      <a href="mailto:keonikaku@gmail.com" id="contact-link" aria-haspopup="dialog">Contact</a>
       <a href="https://keonikaku.github.io/qa/">QA</a>
       <a href="https://keonikaku.github.io/rm/">RM</a>
     </nav>
@@ -272,5 +277,17 @@
     <span class="build-info">Build {{ site.github.build_revision | slice: 0, 7 }}</span>
   </footer>
 
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <p class="contact-title" id="contact-title">Contact</p>
+    <p>Email: keonikaku@gmail.com</p>
+    <p>Phone: 808-859-6554</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <script>
+    document.getElementById("contact-link").addEventListener("click", function (event) {
+      event.preventDefault();
+      document.getElementById("contact-dialog").showModal();
+    });
+  </script>
 </body>
 </html>
